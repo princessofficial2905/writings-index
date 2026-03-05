@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writings by Princess</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant+SC:wght@300;400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #080808;
+  --white: #f0ece4;
+  --gold: #c9a96e;
+  --gold-dim: rgba(201,169,110,0.18);
+  --dim: rgba(240,236,228,0.45);
+  --dimmer: rgba(240,236,228,0.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Cormorant Garamond', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── page-enter animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════
+   HEADER
+═══════════════════════════ */
+.site-header {
+  text-align: center;
+  padding: 90px 24px 64px;
+  animation: fadeUp 1.1s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.site-header h1 {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 300;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  letter-spacing: 0.38em;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.site-header p {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: 0.68rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(201,169,110,0.55);
+}
+
+.header-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+.h-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,169,110,0.3));
+}
+.h-line.r { transform: scaleX(-1); }
+.h-star {
+  font-size: 0.55rem;
+  color: rgba(201,169,110,0.45);
+  letter-spacing: 0.4em;
+}
+
+/* ═══════════════════════════
+   ENTRIES
+═══════════════════════════ */
+.entries-wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 24px 100px;
+}
+
+/* stagger each entry on load */
+.entry {
+  display: block;
+  text-decoration: none;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.045);
+  position: relative;
+  cursor: pointer;
+  /* entrance animation */
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    border-color 0.4s ease,
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.entry:first-of-type { border-top: 1px solid rgba(255,255,255,0.045); }
+.entry.visible { opacity: 1; transform: translateY(0); }
+
+/* hover state on the row itself */
+.entry:hover { border-bottom-color: rgba(201,169,110,0.18); }
+
+/* animated left bar on hover */
+.entry::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 1px;
+  height: 60%;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+  transform-origin: center;
+}
+.entry:hover::before { transform: translateY(-50%) scaleY(1); }
+
+.entry-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.entry-left { flex: 1; min-width: 0; }
+
+.entry-num {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: 0.55rem;
+  letter-spacing: 0.32em;
+  color: rgba(201,169,110,0.38);
+  margin-bottom: 6px;
+  transition: color 0.3s;
+}
+.entry:hover .entry-num { color: rgba(201,169,110,0.65); }
+
+.entry-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.2vw, 1.38rem);
+  line-height: 1.3;
+  color: rgba(240,236,228,0.88);
+  transition: color 0.35s;
+}
+.entry:hover .entry-title { color: #fff; }
+
+.entry-tag {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(201,169,110,0.35);
+  margin-top: 6px;
+  transition: color 0.35s;
+}
+.entry:hover .entry-tag { color: rgba(201,169,110,0.65); }
+
+/* arrow */
+.entry-arrow {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: rgba(201,169,110,0.2);
+  transition: color 0.35s, transform 0.35s;
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+}
+.entry:hover .entry-arrow {
+  color: rgba(201,169,110,0.7);
+  transform: translate(3px, -3px);
+}
+
+/* ═══════════════════════════
+   16:9 HOVER PREVIEW CARD
+═══════════════════════════ */
+.preview-card {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  width: clamp(260px, 28vw, 400px);
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(201,169,110,0.2);
+  background: #050505;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.92) translateY(8px);
+  transition:
+    opacity 0.35s cubic-bezier(0.22,1,0.36,1),
+    transform 0.35s cubic-bezier(0.22,1,0.36,1);
+  box-shadow:
+    0 24px 80px rgba(0,0,0,0.85),
+    0 0 0 1px rgba(201,169,110,0.06),
+    inset 0 0 60px rgba(0,0,0,0.4);
+}
+.preview-card.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* film grain on preview */
+.preview-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* inner layout of the preview — mimics actual page */
+.pc-inner {
+  position: absolute; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8% 10%;
+  text-align: center;
+  background: #080808;
+}
+
+/* radial glow */
+.pc-inner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 55% at 50% 50%,
+    rgba(201,169,110,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pc-byline {
+  font-family: 'Cormorant SC', serif;
+  font-weight: 300;
+  font-size: clamp(0.38rem, 0.8vw, 0.52rem);
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: rgba(201,169,110,0.5);
+  margin-bottom: 10%;
+}
+
+.pc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(0.9rem, 2.2vw, 1.55rem);
+  line-height: 1.25;
+  color: #f0ece4;
+  margin-bottom: 6%;
+}
+
+.pc-meta {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: clamp(0.32rem, 0.65vw, 0.45rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(240,236,228,0.3);
+}
+
+.pc-scroll {
+  margin-top: 8%;
+  font-family: 'Cormorant SC', serif;
+  font-weight: 300;
+  font-size: clamp(0.3rem, 0.55vw, 0.38rem);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(201,169,110,0.3);
+  animation: pcpulse 2s ease-in-out infinite;
+}
+@keyframes pcpulse { 0%,100%{opacity:0.3} 50%{opacity:0.7} }
+
+/* thin corner brackets on preview */
+.pc-corner {
+  position: absolute;
+  width: 10px; height: 10px;
+  z-index: 5; opacity: 0.3;
+}
+.pc-corner::before,.pc-corner::after {
+  content: ''; position: absolute; background: var(--gold);
+}
+.pc-corner::before { width:100%; height:1px; top:0; left:0; }
+.pc-corner::after  { width:1px; height:100%; top:0; left:0; }
+.pc-corner.tl { top:6%; left:5%; }
+.pc-corner.tr { top:6%; right:5%; transform:scaleX(-1); }
+.pc-corner.bl { bottom:6%; left:5%; transform:scaleY(-1); }
+.pc-corner.br { bottom:6%; right:5%; transform:scale(-1); }
+
+/* thin top/bottom border lines */
+.pc-border-t, .pc-border-b {
+  position: absolute; left: 0; right: 0; height: 1px; z-index: 5;
+  background: linear-gradient(to right,
+    transparent 4%, rgba(201,169,110,0.18) 25%,
+    rgba(201,169,110,0.18) 75%, transparent 96%);
+}
+.pc-border-t { top: 0; }
+.pc-border-b { bottom: 0; }
+
+/* ═══════════════════════════
+   FOOTER
+═══════════════════════════ */
+.site-footer {
+  text-align: center;
+  padding-bottom: 64px;
+}
+.footer-rule {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, rgba(201,169,110,0.22), transparent);
+  margin: 0 auto 22px;
+}
+.site-footer p {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(240,236,228,0.15);
+}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.25); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="site-header">
+  <h1>Writings by Princess</h1>
+  <p>2026</p>
+  <div class="header-ornament">
+    <div class="h-line"></div>
+    <div class="h-star">✦ ✦ ✦</div>
+    <div class="h-line r"></div>
+  </div>
+</header>
+
+<!-- ═══════ LIST ═══════ -->
+<main class="entries-wrap" id="entriesWrap"></main>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="site-footer">
+  <div class="footer-rule"></div>
+  <p>Princess &nbsp;·&nbsp; 65 essays &nbsp;·&nbsp; 2026</p>
+</footer>
+
+<!-- ═══════ HOVER PREVIEW ═══════ -->
+<div class="preview-card" id="previewCard">
+  <div class="pc-border-t"></div>
+  <div class="pc-border-b"></div>
+  <div class="pc-corner tl"></div>
+  <div class="pc-corner tr"></div>
+  <div class="pc-corner bl"></div>
+  <div class="pc-corner br"></div>
+  <div class="pc-inner">
+    <div class="pc-byline">An essay by Princess</div>
+    <div class="pc-title" id="pcTitle">—</div>
+    <div class="pc-meta" id="pcMeta">personal essay &nbsp;·&nbsp; 2026</div>
+    <div class="pc-scroll">scroll</div>
+  </div>
+</div>
+
+<script>
+const writings = [
+  { title: "Scrolling to Avoid Your Own Thoughts",                          tag: "self-awareness",    time: "6 min", url: "https://princessofficial2905.github.io/Writings/Scrolling%20To%20Avoid.html" },
+  { title: "To The One Reading This In The Dark",                           tag: "late night",        time: "3 min", url: "https://princessofficial2905.github.io/Writings/To%20The%20One%20Reading%20This%20In%20The%20Dark.html" },
+  { title: "The Late Night Ceiling Stare",                                  tag: "sleeplessness",     time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Late%20Night%20Ceiling%20Stare.html" },
+  { title: "The Hardest Part Was Choosing Myself",                          tag: "self-love",         time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Hardest%20Part%20Was%20Choosing%20Myself.html" },
+  { title: "I Didn't Lose Them",                                            tag: "grief",             time: "4 min", url: "https://princessofficial2905.github.io/Writings/I%20Didn%20t%20Lose%20Them.html" },
+  { title: "When You're Tired Of Feeling Like Someone's Almost",            tag: "almost love",       time: "5 min", url: "https://princessofficial2905.github.io/Writings/When%20You%20re%20Tired%20Of%20Feeling%20Like%20Someone%20s%20Almost.html" },
+  { title: "I Was Grieving A Family That Never Existed",                    tag: "family",            time: "6 min", url: "https://princessofficial2905.github.io/Writings/I%20Was%20Grieving%20%20Family%20That%20Never%20Existed.html" },
+  { title: "The Exhaustion Of Curating A Life You Don't Actually Enjoy",   tag: "burnout",           time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Exahaustion%20Of%20Curating%20A%20Life%20You%20Don%20t%20Actually%20Enjoy.html" },
+  { title: "The Anatomy of a Breakup With Oneself",                        tag: "identity",          time: "6 min", url: "https://princessofficial2905.github.io/Writings/The%20Anatomy%20of%20a%20Breakup%20With%20Oneself.html" },
+  { title: "Nothing Ended",                                                 tag: "limbo",             time: "3 min", url: "https://princessofficial2905.github.io/Writings/Nothing%20Ended.html" },
+  { title: "The Emotions I Was Never Allowed",                              tag: "healing",           time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Emotions%20I%20Was%20Never%20Allowed.html" },
+  { title: "The Things I Settled For",                                      tag: "reflection",        time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Things%20I%20Settled%20For.html" },
+  { title: "The Hurt That Finally Made Me",                                 tag: "transformation",    time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Hurt%20That%20Finally%20Made%20Me.html" },
+  { title: "The Love",                                                      tag: "love",              time: "3 min", url: "https://princessofficial2905.github.io/Writings/The%20Love.html" },
+  { title: "The Strength I Found",                                          tag: "resilience",        time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Strength%20I%20Found.html" },
+  { title: "The Love I Had To",                                             tag: "letting go",        time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Love%20I%20Had%20To.html" },
+  { title: "The Strength It Took",                                          tag: "courage",           time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Strength%20It%20Took.html" },
+  { title: "My Heart Was Honest",                                           tag: "truth",             time: "4 min", url: "https://princessofficial2905.github.io/Writings/My%20Heart%20Was%20Honest.html" },
+  { title: "The Moments",                                                   tag: "nostalgia",         time: "3 min", url: "https://princessofficial2905.github.io/Writings/The%20Moments.html" },
+  { title: "The Weight Wasn't The Problem",                                 tag: "body & self",       time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Weight%20Wasn%20t%20The%20Problem.html" },
+  { title: "Dear Heart",                                                    tag: "letter",            time: "3 min", url: "https://princessofficial2905.github.io/Writings/Dear%20Heart.html" },
+  { title: "It's Time To Forgive Yourself",                                 tag: "forgiveness",       time: "5 min", url: "https://princessofficial2905.github.io/Writings/It%20s%20Time%20To%20Forgive%20Yourself.html" },
+  { title: "Look How Far You've Come",                                      tag: "growth",            time: "4 min", url: "https://princessofficial2905.github.io/Writings/Look%20How%20Far%20You%20ve%20Came.html" },
+  { title: "I Know You're Tired",                                           tag: "comfort",           time: "4 min", url: "https://princessofficial2905.github.io/Writings/I%20Know%20You%20re%20Tired.html" },
+  { title: "When Someone Fades Out Of Your Life",                           tag: "loss",              time: "5 min", url: "https://princessofficial2905.github.io/Writings/When%20Someone%20Fades%20Out%20Of%20Your%20Life.html" },
+  { title: "For The Girl",                                                  tag: "for her",           time: "4 min", url: "https://princessofficial2905.github.io/Writings/For%20The%20Girl.html" },
+  { title: "The Day You",                                                   tag: "turning point",     time: "3 min", url: "https://princessofficial2905.github.io/Writings/The%20Day%20You.html" },
+  { title: "Some Endings Are Just You",                                     tag: "closure",           time: "4 min", url: "https://princessofficial2905.github.io/Writings/Some%20Endings%20Are%20Just%20You.html" },
+  { title: "The Slow Quiet Process Of Letting Go Of Someone",               tag: "letting go",        time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Slow%20Quiet%20Process%20Of%20Letting%20Go%20Of%20Someone.html" },
+  { title: "When You Are Trying To Forgive Someone",                        tag: "forgiveness",       time: "5 min", url: "https://princessofficial2905.github.io/Writings/When%20You%20Are%20Trying%20To%20Forgive%20Someone.html" },
+  { title: "Finding Peace In Goodbyes",                                     tag: "peace",             time: "4 min", url: "https://princessofficial2905.github.io/Writings/Finding%20Peace%20In%20Goodbyes.html" },
+  { title: "Pain Showed Me Parts Of Myself",                                tag: "self-discovery",    time: "5 min", url: "https://princessofficial2905.github.io/Writings/Pain%20Showed%20Me%20Parts%20Of%20Myself.html" },
+  { title: "What They Missed In Me",                                        tag: "worth",             time: "4 min", url: "https://princessofficial2905.github.io/Writings/What%20They%20Missed%20In%20Me.html" },
+  { title: "The Way I Loved",                                               tag: "love",              time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Way%20I%20Loved.html" },
+  { title: "The Strength I Didn't Know I Had",                              tag: "resilience",        time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20strength%20I%20Didn%20t%20Know%20I%20had.html" },
+  { title: "The Apologies I Never Received",                                tag: "closure",           time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Apologies%20I%20Never%20Received.html" },
+  { title: "The Love I Thought",                                            tag: "illusions",         time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Love%20I%20Thought.html" },
+  { title: "The Day I Realized",                                            tag: "awakening",         time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Day%20I%20Realized.html" },
+  { title: "The Forgiveness I Gave",                                        tag: "release",           time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Forgiveness%20I%20Gave.html" },
+  { title: "When You're Grieving A Future",                                 tag: "grief",             time: "5 min", url: "https://princessofficial2905.github.io/Writings/When%20You%20re%20Grieving%20A%20Future.html" },
+  { title: "When They've Moved On",                                         tag: "heartbreak",        time: "4 min", url: "https://princessofficial2905.github.io/Writings/When%20They%20ve%20Moved%20On.html" },
+  { title: "The Kindness",                                                  tag: "tenderness",        time: "3 min", url: "https://princessofficial2905.github.io/Writings/The%20Kindness.html" },
+  { title: "The People Who Only Loved Me",                                  tag: "conditional love",  time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20People%20Who%20Only%20Loved%20Me.html" },
+  { title: "They Stayed At The Surface",                                    tag: "depth",             time: "4 min", url: "https://princessofficial2905.github.io/Writings/They%20Stayed%20At%20The%20Surface.html" },
+  { title: "The Quiet Bravery Of Choosing To Stay",                        tag: "bravery",           time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Quiet%20Bravery%20Of%20Choosing%20To%20Stay.html" },
+  { title: "The Boundaries",                                                tag: "boundaries",        time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Boundaries.html" },
+  { title: "Loving Them Wasn't The Problem",                                tag: "love",              time: "4 min", url: "https://princessofficial2905.github.io/Writings/Loving%20Them%20Wasn%20t%20The%20Problem.html" },
+  { title: "The Things I Wanted To Say",                                    tag: "unsent",            time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Things%20I%20Wanted%20To%20say.html" },
+  { title: "Leaving Didn't Hurt Me",                                        tag: "freedom",           time: "4 min", url: "https://princessofficial2905.github.io/Writings/Leaving%20Didn%20t%20Hurt%20Me.html" },
+  { title: "Why You Push People Away",                                       tag: "attachment",        time: "5 min", url: "https://princessofficial2905.github.io/Writings/Why%20You%20Push%20People%20Away.html" },
+  { title: "The Empty Feeling After a Productive Day",                      tag: "worth",             time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Empty%20Feeling%20After%20a%20Productive%20Day.html" },
+  { title: "The Fear That Everyone",                                        tag: "fear",              time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Fear%20That%20Everyone.html" },
+  { title: "Waiting For The Other Shoe To Drop",                            tag: "anxiety",           time: "5 min", url: "https://princessofficial2905.github.io/Writings/Waiting%20For%20The%20Other%20Shoe%20To%20Drop.html" },
+  { title: "The Parts Of Me",                                               tag: "wholeness",         time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Parts%20Of%20Me.html" },
+  { title: "Hating The Person",                                             tag: "shadow work",       time: "4 min", url: "https://princessofficial2905.github.io/Writings/Hating%20The%20Person.html" },
+  { title: "Midnight Conversations With The Soul",                          tag: "spirituality",      time: "5 min", url: "https://princessofficial2905.github.io/Writings/Midnight%20Converstaions%20With%20The%20Soul.html" },
+  { title: "The Identity Crisis of The High Achiever",                      tag: "identity",          time: "6 min", url: "https://princessofficial2905.github.io/Writings/The%20Identity%20Crisis%20of%20The%20High%20Achiever.html" },
+  { title: "Being A Stranger",                                              tag: "belonging",         time: "4 min", url: "https://princessofficial2905.github.io/Writings/Being%20A%20Stranger.html" },
+  { title: "The Day You Realized",                                          tag: "clarity",           time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Day%20You%20Realized.html" },
+  { title: "The Weight Of Relationships",                                   tag: "connection",        time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Weight%20Of%20Relationships.html" },
+  { title: "The Things Your Best Friend",                                   tag: "friendship",        time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Things%20your%20Best%20Friend.html" },
+  { title: "You Are More Than",                                             tag: "worth",             time: "4 min", url: "https://princessofficial2905.github.io/Writings/You%20Are%20More%20Than.html" },
+  { title: "The Things Your Father",                                        tag: "family",            time: "5 min", url: "https://princessofficial2905.github.io/Writings/The%20Things%20Your%20Father.html" },
+  { title: "The Apology",                                                   tag: "repair",            time: "4 min", url: "https://princessofficial2905.github.io/Writings/The%20Apology.html" },
+  { title: "To The Child You Used To Be",                                   tag: "inner child",       time: "5 min", url: "https://princessofficial2905.github.io/Writings/To%20The%20Child%20You%20Used%20To%20Be.html" },
+];
+
+// ── BUILD ENTRIES ──────────────────────────────────────────────────────────
+const wrap = document.getElementById('entriesWrap');
+
+writings.forEach((w, i) => {
+  const a = document.createElement('a');
+  a.className = 'entry';
+  a.href = w.url;
+  a.target = '_blank';
+  a.dataset.index = i;
+  a.innerHTML = `
+    <div class="entry-inner">
+      <div class="entry-left">
+        <div class="entry-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="entry-title">${w.title}</div>
+        <div class="entry-tag">${w.tag} &nbsp;·&nbsp; ${w.time} read</div>
+      </div>
+      <div class="entry-arrow">↗</div>
+    </div>`;
+  wrap.appendChild(a);
+});
+
+// ── SCROLL-TRIGGERED ENTRANCE ANIMATION ────────────────────────────────────
+const entries = document.querySelectorAll('.entry');
+const observer = new IntersectionObserver((items) => {
+  items.forEach((item, idx) => {
+    if (item.isIntersecting) {
+      // small stagger based on position in batch
+      setTimeout(() => item.target.classList.add('visible'), idx * 45);
+      observer.unobserve(item.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+entries.forEach(e => observer.observe(e));
+
+// ── HOVER PREVIEW CARD ──────────────────────────────────────────────────────
+const card   = document.getElementById('previewCard');
+const pcTitle = document.getElementById('pcTitle');
+const pcMeta  = document.getElementById('pcMeta');
+
+const CARD_W = () => card.offsetWidth;
+const CARD_H = () => card.offsetHeight;
+const MARGIN = 20;
+
+let mouseX = 0, mouseY = 0;
+let cardX = 0, cardY = 0;
+let raf = null;
+let activeEntry = null;
+let hideTimeout = null;
+
+function positionCard() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const cw = CARD_W();
+  const ch = CARD_H();
+
+  // default: right of cursor
+  let x = mouseX + MARGIN;
+  let y = mouseY - ch / 2;
+
+  // flip left if too close to right edge
+  if (x + cw > vw - MARGIN) x = mouseX - cw - MARGIN;
+  // clamp vertically
+  y = Math.max(MARGIN, Math.min(y, vh - ch - MARGIN));
+
+  cardX += (x - cardX) * 0.18;
+  cardY += (y - cardY) * 0.18;
+
+  card.style.left = cardX + 'px';
+  card.style.top  = cardY + 'px';
+
+  if (activeEntry) raf = requestAnimationFrame(positionCard);
+}
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+entries.forEach((el, i) => {
+  el.addEventListener('mouseenter', () => {
+    clearTimeout(hideTimeout);
+    activeEntry = el;
+    const w = writings[i];
+
+    // update card content
+    pcTitle.textContent = w.title;
+    pcMeta.textContent = `${w.time} read  ·  2026`;
+
+    card.classList.add('show');
+
+    // init card position immediately to avoid first-frame jump
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const cw = CARD_W();
+    const ch = CARD_H();
+    let x = mouseX + MARGIN;
+    let y = mouseY - ch / 2;
+    if (x + cw > vw - MARGIN) x = mouseX - cw - MARGIN;
+    y = Math.max(MARGIN, Math.min(y, vh - ch - MARGIN));
+    cardX = x; cardY = y;
+    card.style.left = cardX + 'px';
+    card.style.top  = cardY + 'px';
+
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(positionCard);
+  });
+
+  el.addEventListener('mouseleave', () => {
+    activeEntry = null;
+    cancelAnimationFrame(raf);
+    hideTimeout = setTimeout(() => card.classList.remove('show'), 120);
+  });
+});
+
+// ── SCROLLBAR THIN ─────────────────────────────────────────────────────────
+document.documentElement.style.scrollbarWidth = 'thin';
+document.documentElement.style.scrollbarColor = 'rgba(201,169,110,0.2) #080808';
+</script>
+</body>
+</html>
